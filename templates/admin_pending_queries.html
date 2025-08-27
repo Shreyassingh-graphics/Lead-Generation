@@ -1,0 +1,198 @@
+{% extends "admin_dashboard.html" %}
+
+{% block content %}
+<style>
+    .pending-queries-container {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+    }
+
+    .pending-queries-container h2 {
+        color: #333;
+        font-size: 28px;
+        margin-bottom: 30px;
+        font-weight: 600;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    th {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 20px 15px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+
+    td {
+        padding: 18px 15px;
+        border-bottom: 1px solid #f0f0f0;
+        color: #333;
+        font-size: 14px;
+    }
+
+    tr {
+        transition: all 0.3s ease;
+    }
+
+    tr:hover {
+        background: linear-gradient(90deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+        transform: scale(1.01);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    .btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(102,126,234,0.3);
+        display: inline-block;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+    }
+
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+
+    .status-approved {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+    }
+
+    .empty-state h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .pending-queries-container {
+            padding: 20px;
+            margin: 10px;
+        }
+
+        .pending-queries-container h2 {
+            font-size: 24px;
+        }
+
+        th, td {
+            padding: 12px 8px;
+            font-size: 12px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: rgba(255,255,255,0.1);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.3);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255,255,255,0.5);
+    }
+</style>
+
+<div class="pending-queries-container">
+    <h2>Pending Queries</h2>
+    
+    {% if queries %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Query</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for query in queries %}
+                <tr>
+                    <td>{{ query[0] }}</td>
+                    <td>{{ query[1] }}</td>
+                    <td>{{ query[2] }}</td>
+                    <td>
+                        <span class="status-badge status-{{ query[3]|lower }}">{{ query[3] }}</span>
+                    </td>
+                    <td>
+                        <a class="btn" href="{{ url_for('approve_query', query_id=query[0]) }}">Approve</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No Pending Queries</h3>
+        <p>All queries have been processed. Great job!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

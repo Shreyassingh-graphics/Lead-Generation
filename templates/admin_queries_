@@ -1,0 +1,23 @@
+{% extends "admin_dashboard.html" %}
+
+{% block content %}
+<h2>Pending Queries</h2>
+<table border="1" cellpadding="10">
+  <tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Query</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+  {% for query in queries %}
+  <tr>
+    <td>{{ query[0] }}</td>
+    <td>{{ query[1] }}</td>
+    <td>{{ query[2] }}</td>
+    <td>{{ query[3] }}</td>
+    <td><a class="btn" href="{{ url_for('approve_query', query_id=query[0]) }}">Approve</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

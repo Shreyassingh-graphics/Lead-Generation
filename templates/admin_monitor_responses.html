@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monitor Responses - Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 30px 20px;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 26px;
+      text-align: center;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .nav-option {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      padding: 15px 20px;
+      margin: 10px 0;
+      border-radius: 12px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-option:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateX(5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-option a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      overflow-y: auto;
+      height: 100vh;
+    }
+
+    h1 {
+      color: white;
+      font-size: 32px;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      font-weight: 300;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .post-item {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #667eea;
+    }
+
+    .post-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .post-meta {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .post-meta span {
+      margin-right: 15px;
+    }
+
+    .post-url {
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .post-url:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #666;
+      padding: 40px;
+      font-style: italic;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 20px;
+      }
+      
+      .main-content {
+        padding: 20px;
+      }
+      
+      .sidebar h2 {
+        font-size: 22px;
+      }
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.3);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Admin Side</h2>
+
+    <div class="nav-option">
+       <a href="{{ url_for('admin_dashboard') }}" style="text-decoration:none; color:inherit;">Back to Dashboard</a>
+    </div>
+    <hr style="margin: 20px 0; border: 0; height: 1px; background: #ccc;">
+
+    <div class="nav-option">
+       <a href="{{ url_for('admin_view_users') }}" style="text-decoration:none; color:inherit;">View Users</a>
+    </div>
+    <hr style="margin: 20px 0; border: 0; height: 1px; background: #ccc;">
+    
+    <div class="nav-option">
+      <a href="{{ url_for('monitor_responses') }}" style="text-decoration:none; color:inherit;">Monitor Responses</a>
+    </div>
+    <hr style="margin: 20px 0; border: 0; height: 1px; background: #ccc;">
+    
+    <div class="nav-option">
+      <a href="{{ url_for('admin_pending_queries') }}" style="text-decoration:none; color:inherit;">Pending Queries</a>
+    </div>
+    <hr style="margin: 20px 0; border: 0; height: 1px; background: #ccc;">
+    
+    <div class="nav-option">
+    <a href="{{ url_for('logout') }}" style="text-decoration:none; color:inherit;">Log Out</a>
+    </div>
+
+  </div>
+
+  <div class="main-content">
+    <h1>Monitor Responses</h1>
+    
+    <div class="card">
+      <h3>All Reddit Posts</h3>
+      
+      {% if posts %}
+        <div style="margin-top: 20px;">
+          {% for post in posts %}
+            <div class="post-item">
+              <div class="post-title">{{ post.title }}</div>
+              <div class="post-meta">
+                <span><strong>Subreddit:</strong> {{ post.subreddit or 'N/A' }}</span>
+                <span><strong>Score:</strong> {{ post.score or 0 }}</span>
+                <span><strong>Comments:</strong> {{ post.num_comments or 0 }}</span>
+                <span><strong>Author:</strong> {{ post.author or 'Unknown' }}</span>
+              </div>
+              <div class="post-meta">
+                {% if post.url %}
+                  <a href="{{ post.url }}" class="post-url" target="_blank">View on Reddit</a>
+                {% endif %}
+              </div>
+              {% if post.selftext %}
+                <div style="margin-top: 10px; color: #555; font-size: 14px;">
+                  {{ post.selftext[:200] }}{% if post.selftext|length > 200 %}...{% endif %}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p>No Reddit posts found in the database.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
